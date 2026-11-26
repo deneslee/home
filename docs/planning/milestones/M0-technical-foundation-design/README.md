@@ -47,5 +47,5 @@ Historical only: [Grilling record Q1–Q68](../../archive/M0/grilling-record.md)
 | [R013 — Documentation practices and Pocock compatibility](R013-documentation-practices.md) | done |
 | [T001 — Architecture discovery](T001-architecture-discovery.md) | done |
 | [T002 — Consolidate documentation](T002-consolidate-documentation.md) | done |
-| [T003 — Configure and test documentation tracker](T003-configure-and-test-tracker.md) | planned |
+| [T003 — Configure and test documentation tracker](T003-configure-and-test-tracker.md) | review |
 <!-- plan:index:end -->
