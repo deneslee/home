@@ -9,7 +9,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Mantine TanStack Start template' },
+      { title: 'home' },
     ],
     links: [
       { rel: 'stylesheet', href: mantineCoreStyles },

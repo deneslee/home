@@ -1,47 +1,15 @@
-# Mantine TanStack Start template
+# home
 
-This is a template for [TanStack Start](https://tanstack.com/start) + [Mantine](https://mantine.dev/).
+Personal web app monorepo: TanStack Start + Mantine + Convex, built with Vite+.
 
-## Features
+## Prerequisites
 
-This template comes with the following features:
+- Node 26 (see `.node-version`)
+- pnpm (version pinned in `package.json#packageManager`)
 
-- [PostCSS](https://postcss.org/) with [mantine-postcss-preset](https://mantine.dev/styles/postcss-preset)
-- [CSS modules](https://mantine.dev/styles/css-modules)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Storybook](https://storybook.js.org/)
-- [Vitest](https://vitest.dev/) setup with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
-- [Vite+](https://viteplus.dev/) unified toolchain: Vite, Vitest, Oxlint and Oxfmt are run with `vp` and configured in `vite.config.mjs`
+```sh
+pnpm install
+pnpm test
+```
 
-## Vite+ CLI
-
-The template works without any global installation: `vp` is installed as a dev dependency and all npm scripts use it.
-
-Optionally, you can install the [global `vp` CLI](https://viteplus.dev/guide/global-cli). It automatically switches to the Node.js version pinned in `.node-version` and lets you run commands directly, for example `vp dev` or `vp check --fix` instead of `yarn vp check --fix`.
-
-## npm scripts
-
-### Build and dev scripts
-
-- `dev` – start development server on [http://localhost:3000](http://localhost:3000)
-- `build` – build production version of the app
-- `build:analyze` – build the app and open client bundle size visualization (`dist/stats.html`)
-- `preview` – locally preview production build
-
-### Testing scripts
-
-- `check` – checks formatting, lint rules and TypeScript types with `vp check`
-- `check:fix` – same as `check`, fixes formatting and auto-fixable lint errors
-- `typecheck` – checks TypeScript types
-- `lint` – runs oxlint and stylelint
-- `knip` – checks for unused files, exports and dependencies
-- `format:test` – checks files with oxfmt
-- `vitest` – runs vitest tests
-- `vitest:watch` – starts vitest watch
-- `test` – runs `check`, `stylelint`, `knip`, `vitest` and `build` scripts
-
-### Other scripts
-
-- `storybook` – starts storybook dev server
-- `storybook:build` – build production storybook bundle to `storybook-static`
-- `format:write` – formats all files with oxfmt
+Scripts live in `package.json`. Agents and contributors: start with [AGENTS.md](AGENTS.md).

@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { ColorSchemeToggle } from '@/components/ColorSchemeToggle/ColorSchemeToggle';
-import { Welcome } from '@/components/Welcome/Welcome';
+import { Container, Title } from '@mantine/core';
 
 export const Route = createFileRoute('/')({
   component: HomePage,
@@ -8,9 +7,8 @@ export const Route = createFileRoute('/')({
 
 function HomePage() {
   return (
-    <>
-      <Welcome />
-      <ColorSchemeToggle />
-    </>
+    <Container py="xl">
+      <Title>home</Title>
+    </Container>
   );
 }

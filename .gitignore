@@ -21,3 +21,11 @@ Thumbs.db
 
 # Agent worktrees
 .claude/worktrees/
+
+# TanStack Start / tooling output
+.output
+.tanstack
+.nitro
+.vitest/
+*.tsbuildinfo
+*.log
