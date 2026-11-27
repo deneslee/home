@@ -1,9 +1,30 @@
 packages:
-  - .
+  - apps/*
+  - packages/*
 allowBuilds:
   esbuild: true
   lightningcss: true
 catalog:
+  '@mantine/core': '9.8.2'
+  '@mantine/hooks': '9.8.2'
+  '@tanstack/react-router': '^1.170.0'
+  '@tanstack/react-start': '^1.168.0'
+  'react': '^19.2.0'
+  'react-dom': '^19.2.0'
+  '@testing-library/dom': '^10.4.1'
+  '@testing-library/jest-dom': '^8.0.0'
+  '@testing-library/react': '^16.3.0'
+  '@types/node': '^26.0.0'
+  '@types/react': '^19.2.2'
+  '@types/react-dom': '^19.2.1'
+  '@vitejs/plugin-react': '^6.0.0'
+  'jsdom': '^31.0.0'
+  'knip': '^6.47.0'
+  'oxc-config-mantine': '^1.0.0'
+  'postcss': '^8.5.6'
+  'postcss-preset-mantine': '1.18.0'
+  'postcss-simple-vars': '^7.0.1'
+  'typescript': '7.0.2'
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
   vite-plus: 1.8.0
   vitest: 5.1.1
