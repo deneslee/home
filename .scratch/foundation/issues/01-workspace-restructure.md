@@ -1,6 +1,6 @@
 # 01 Workspace restructure
 
-Status: needs-triage
+Status: resolved
 Type: task
 
 Move copied starter from repo root into `apps/web` (`@home/web`); root becomes pnpm workspace (`apps/*`, `packages/*`).
@@ -13,3 +13,7 @@ Prerequisite: [Groundwork map](../../groundwork/map.md) implemented (Node 26, Ya
 - Keep `routeTree.gen.ts` committed.
 
 Done: clean clone → `pnpm install` → `pnpm dev` serves starter page from `apps/web`; `pnpm build` passes.
+
+## Answer
+
+Implemented in `44738cf`. Clean-clone frozen install, host dev HTTP 200, and production build passed.

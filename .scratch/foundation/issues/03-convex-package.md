@@ -1,6 +1,6 @@
 # 03 Convex package, local deployment
 
-Status: needs-triage
+Status: resolved
 Type: task
 Blocked by: 01
 
@@ -13,3 +13,7 @@ Blocked by: 01
 - `convex-test` (edge-runtime env) test for query + mutation.
 
 Done: `pnpm dev` starts local backend; test passes; deep import past `exports` fails to resolve.
+
+## Answer
+
+Implemented in `09d3032`. Local anonymous deployment and code generation ran on Windows. The query/mutation test and private deep-import check passed.

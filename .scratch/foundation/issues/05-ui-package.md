@@ -1,6 +1,6 @@
 # 05 UI package and theme
 
-Status: needs-triage
+Status: resolved
 Type: task
 Blocked by: 01
 
@@ -9,3 +9,7 @@ Blocked by: 01
 Host keeps `MantineProvider`, `ColorSchemeScript`, Mantine CSS imports, PostCSS config; imports theme from `@home/ui`.
 
 Done: host renders with theme from `@home/ui`; jsdom + Testing Library test for the component; no host/convex imports in `ui`.
+
+## Answer
+
+Implemented in `cbf5b84`. The host consumed the package theme. The live counter component passed its jsdom test.

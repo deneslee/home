@@ -1,6 +1,6 @@
 # 09 Host shell frame
 
-Status: needs-triage
+Status: resolved
 Type: task
 Blocked by: 04
 
@@ -9,3 +9,7 @@ Generic shell components in `@home/ui` (props/data driven); host composes them i
 Host owns typed nav config (groups, icons, typed `to`) and a placeholder settings route. No product content.
 
 Done: all routes render inside shell; nav config drives sidebar; ui tests for components.
+
+## Answer
+
+Implemented in `7d1c5e8`. Shell component tests, host typecheck, and build passed.
