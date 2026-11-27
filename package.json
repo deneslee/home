@@ -19,6 +19,7 @@
     "test": "pnpm run check"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "catalog:",
     "vite-plus": "catalog:",
     "knip": "catalog:",
     "oxc-config-mantine": "catalog:"

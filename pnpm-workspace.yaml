@@ -5,6 +5,9 @@ allowBuilds:
   esbuild: true
   lightningcss: true
 catalog:
+  '@edge-runtime/vm': 5.0.0
+  convex: 1.51.0
+  convex-test: 0.0.75
   '@mantine/core': '9.8.2'
   '@mantine/hooks': '9.8.2'
   '@tanstack/react-router': '^1.170.0'
