@@ -1,0 +1,18 @@
+allowBuilds:
+  esbuild: true
+  lightningcss: true
+packages:
+  - .
+onlyBuiltDependencies:
+  - esbuild
+  - lightningcss
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+overrides:
+  vite@*: "catalog:"
+minimumReleaseAgeExclude:
+  - "@tanstack/db-ivm@1.0.0-rc.1.4"
+  - "@tanstack/db@1.0.0-rc.1.6"
+  - "@tanstack/query-db-collection@1.5.3"
+  - "@tanstack/react-db@1.0.0-rc.1.6"

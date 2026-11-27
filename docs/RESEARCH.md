@@ -30,6 +30,6 @@ Refs: [Mantine starter](https://github.com/mantinedev/mantine-tanstack-start-tem
 - Extensions: [Vite bundling](https://vite.dev/guide/features.html) · [Convex Components](https://docs.convex.dev/components/authoring) · [SemVer](https://semver.org/)
 - Source indexes: [TanStack llms.txt](https://tanstack.com/llms.txt) · [Convex llms.txt](https://www.convex.dev/llms.txt)
 - Additional starter leads (original AI notes, not independently verified): [Kickstart](https://github.com/Balastrong/kickstart) · [create-convex-monorepo](https://github.com/adamtrip-solutions/create-convex-monorepo)
-- Prior repository/design patterns: [Architecture references](docs/research/ARCHITECTURE-REFERENCES.md).
+- Prior repository/design patterns: [Architecture references](research/ARCHITECTURE-REFERENCES.md).
 
-Record only useful new findings; use dated research files for investigations that warrant them. Once decided, update durable [architecture](docs/ARCHITECTURE.md)/[contracts](docs/CONTRACTS.md); create ADR only for a new consequential decision. Remove resolved working items. No questionnaire history.
+Record only useful new findings; use dated research files for investigations that warrant them. Once decided, update durable [architecture](ARCHITECTURE.md)/[contracts](CONTRACTS.md); create ADR only for a new consequential decision. Remove resolved working items. No questionnaire history.

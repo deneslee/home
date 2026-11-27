@@ -1,15 +1,15 @@
 # Project instructions
 
 ## Start here
-- Read [Glossary](GLOSSARY.md) first. Then only what the task needs: [Architecture](docs/ARCHITECTURE.md), [Contracts](docs/CONTRACTS.md), [Remaining research](RESEARCH.md), relevant ADRs once any exist in `docs/adr/`.
+- Read [Glossary](docs/GLOSSARY.md) first. Then only what the task needs: [Architecture](docs/ARCHITECTURE.md), [Contracts](docs/CONTRACTS.md), [Remaining research](docs/RESEARCH.md), relevant ADRs once any exist in `docs/adr/`.
 
 ## Architecture invariants
 - Flat cohesive monorepo; hybrid modular organization, reusable UI, cohesive Convex package, minimal core separate from product domain only when justified. Explicit public exports, acyclic dependencies, meaningful mechanically enforced internal seams. Host owns environment-specific composition.
 - Native framework APIs first; KISS/YAGNI/AHA, deep modules, deletion test, abstraction and package extraction on evidence. Capability owns interface; defaults and alternatives share guarantees; explicit provider selection, never automatic override. Progressive trusted extensions, not speculative SDK or universal registry.
-- Technology preferences in [RESEARCH.md](RESEARCH.md) are not decisions until explicit human approval. Zero-cost constraint does not select a host. Do not change architecture/contracts silently; public contract changes need review.
+- Technology preferences in [RESEARCH.md](docs/RESEARCH.md) are not decisions until explicit human approval. Zero-cost constraint does not select a host. Do not change architecture/contracts silently; public contract changes need review.
 
 ## Scope and skills
-- `docs/ARCHITECTURE.md` is target architecture until code exists; then update it to match verified implementation (see [Glossary](GLOSSARY.md) documentation lifecycle). `docs/PRODUCT.md` only once product/domain work is authorized.
+- `docs/ARCHITECTURE.md` is target architecture until code exists; then update it to match verified implementation (see [Glossary](docs/GLOSSARY.md) documentation lifecycle). `docs/PRODUCT.md` only once product/domain work is authorized.
 
 ## Agent skills
 
@@ -23,4 +23,4 @@ Default five canonical labels. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: root `GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+Single-context: `docs/GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
