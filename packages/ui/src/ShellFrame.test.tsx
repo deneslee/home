@@ -1,4 +1,4 @@
-import { GlobalNav, ShellFrame, Sidebar } from '@home/ui';
+import { defaultShellPanelState, GlobalNav, ShellFrame, Sidebar } from '@home/ui';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { expect, test, vi } from 'vite-plus/test';
 import { MantineProvider } from '@mantine/core';
@@ -10,7 +10,10 @@ test('frames the current page with global controls and grouped navigation', () =
   render(
     <MantineProvider>
       <ShellFrame
-        sidebarOpen
+        sidebarState={defaultShellPanelState}
+        contextState={defaultShellPanelState}
+        onSidebarChange={vi.fn()}
+        onContextChange={vi.fn()}
         globalNav={
           <GlobalNav
             sidebarOpen
