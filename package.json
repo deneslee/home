@@ -16,7 +16,8 @@
     "knip": "knip",
     "check": "vp run -w typecheck && vp run -w lint && vp run -w format:test && vp run -w knip && vp run -w vitest && vp run -w build",
     "check:fix": "vp check --fix",
-    "test": "pnpm run check"
+    "test": "pnpm run check",
+    "postinstall": "node scripts/link-skills.mjs"
   },
   "devDependencies": {
     "@edge-runtime/vm": "catalog:",

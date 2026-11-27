@@ -40,6 +40,8 @@ export default defineConfig({
   lint: {
     ...oxlint,
     ignorePatterns: [
+      '**/.agents/**',
+      '**/.claude/**',
       '**/*.{mjs,cjs,js,d.ts,d.mts}',
       '**/dist',
       '**/.output',
