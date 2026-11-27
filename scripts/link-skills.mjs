@@ -15,8 +15,6 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = join(root, '.agents', 'skills');
-const dest = join(root, '.claude', 'skills');
 const isWindows = process.platform === 'win32';
 
 // Windows junction targets may come back with a long-path prefix, other drive-letter case
@@ -35,7 +33,11 @@ function pointsTo(link, target) {
   }
 }
 
-if (existsSync(source)) {
+function linkSkills(directory) {
+  const source = join(directory, '.agents', 'skills');
+  if (!existsSync(source)) return;
+
+  const dest = join(directory, '.claude', 'skills');
   mkdirSync(dest, { recursive: true });
   const names = readdirSync(source, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
@@ -61,4 +63,8 @@ if (existsSync(source)) {
   }
 
   if (created) console.log(`link-skills: linked ${created} skill(s)`);
+}
+
+for (const directory of ['.', 'apps/web', 'packages/convex', 'packages/ui']) {
+  linkSkills(resolve(root, directory));
 }

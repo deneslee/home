@@ -25,5 +25,8 @@ Default five canonical labels. See `docs/agents/triage-labels.md`.
 
 Single-context: `docs/GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
 
+## Library research
+- Look up library APIs with Context7 first, then `gh` for the upstream source, then Exa for remaining gaps.
+
 ## Verification
 - Run `pnpm check` from the workspace root for the fast checks.
