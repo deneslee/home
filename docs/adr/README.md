@@ -9,6 +9,7 @@
 | [ADR-0005 — Provider composition and contract ownership](0005-provider-composition.md) | Accepted |
 | [ADR-0006 — Progressive extensibility mechanisms](0006-progressive-extensibility.md) | Deferred |
 | [ADR-0007 — Extension trust boundaries](0007-extension-trust-boundaries.md) | Accepted |
+| [ADR-0008 — Repo Markdown records as issue tracker](0008-repo-markdown-tracker.md) | Proposed |
 
 Only consequential approved choices are Accepted. Deferred is intentionally non-blocking. Proposed requires explicit approval; supersede rather than rewrite accepted decisions. [Architecture](../ARCHITECTURE.md).
 

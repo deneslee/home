@@ -9,7 +9,7 @@ date: '2026-11-26'
 
 
 ## Question / decision informed
-How to keep a reusable starter lean, with research, decisions, context routing and later product work separated? Informs [workflow conventions](../../workflow/README.md) and [documentation rules](../../AGENTS.md). Latest handoff and approved manifest override earlier milestone-based proposals.
+How to keep a reusable starter lean, with research, decisions, context routing and later product work separated? Informs [documentation rules](../../AGENTS.md) and the [issue tracker mapping](../agents/issue-tracker.md). Latest handoff and approved manifest override earlier milestone-based proposals.
 
 ## Findings (prior Exa and upstream skill inspection)
 - [Nygard ADRs](https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions), [MADR](https://adr.github.io/madr/): concise consequential decision, context, alternatives and consequences; evidence separate.

@@ -22,7 +22,7 @@ Required items gate completion. “Blocked” means unresolved decision or prere
 | Order | Work | Class / state | Evidence or gate |
 |---|---|---|---|
 | 1 | Review accepted architecture and initial research | Required — captured; verify understanding | [Architecture](../ARCHITECTURE.md), [ADRs](../adr/README.md) |
-| 1a | Onboard planning agents only | Planning preparation — approval required for changes; not a hard dependency if existing skills work | [Planning onboarding](../../workflow/README.md#planning-agent-onboarding-now); verify research, grilling and decision routing without code or new tracker files |
+| 1a | Onboard planning agents only | Planning preparation — approval required for changes; not a hard dependency if existing skills work | [Issue tracker](../agents/issue-tracker.md); verify research, grilling and decision routing without code |
 | 2 | Focused research by topic below | Required — open | Each required research record narrowed or concluded with cited evidence |
 | 3 | Resolve blocking decisions; agree verification scope | Required — blocked by 2 and human answers | [Stack review](../questionnaires/technical-stack-review.md), [engineering review](../questionnaires/engineering-workflow-review.md) |
 | 4 | Approve starter baseline and implementation authorization | Required — blocked by 3 | Explicit approval; no foundation spec created now |
@@ -52,10 +52,10 @@ Run independent starter and hosting research first. Integration review follows s
 [Monorepo patterns](../research/2026-11-26-monorepo-patterns.md) and [simplicity principles](../research/2026-11-26-simplicity-principles.md) are concluded evidence for accepted architecture. Open research does not approve any recommendation. User may explicitly defer nonessential choices; do not silently treat an unresolved blocking choice as ready.
 
 ## Agent onboarding boundary
-Planning now: use already available research, grilling, questionnaire, ADR and decision-mapping skills for the authorized task. Read-only inspection and research need not wait for Q64. Separately approve any setup/configuration writes, installations or skill changes; use [planning onboarding](../../workflow/README.md#planning-agent-onboarding-now). This narrow setup does not settle Q64 or approve implementation.
+Planning now: use already available research, grilling, questionnaire, ADR and decision-mapping skills for the authorized task. Read-only inspection and research need not wait for Q64. Separately approve any setup/configuration writes, installations or skill changes; record keeping follows the [issue tracker](../agents/issue-tracker.md). This narrow setup does not settle Q64 or approve implementation.
 
 ## Future scoped onboarding
-After baseline approval, implementation authorization, and once actual repository structure exists: root instructions cover global invariants; nested `apps/web/AGENTS.md` owns host/routing/composition, `packages/ui/AGENTS.md` presentation/export boundaries, `packages/convex/AGENTS.md` backend runtime and approved checks, optional `packages/core/AGENTS.md` pure mechanisms. Each local file: owns/excludes, allowed imports/public contracts, local verified commands, acceptance checks, relevant skill pointers and escalation. No nested files created now. Test a fresh scoped session with local guidance + relevant public contract + minimal global rules; verify cross-package integration. Actual client instruction discovery and custom tracker behavior require smoke tests; see [workflow routing](../../workflow/README.md).
+After baseline approval, implementation authorization, and once actual repository structure exists: root instructions cover global invariants; nested `apps/web/AGENTS.md` owns host/routing/composition, `packages/ui/AGENTS.md` presentation/export boundaries, `packages/convex/AGENTS.md` backend runtime and approved checks, optional `packages/core/AGENTS.md` pure mechanisms. Each local file: owns/excludes, allowed imports/public contracts, local verified commands, acceptance checks, relevant skill pointers and escalation. No nested files created now. Test a fresh scoped session with local guidance + relevant public contract + minimal global rules; verify cross-package integration. Actual client instruction discovery and custom tracker behavior require smoke tests.
 
 ## Exit criteria (proposed verification, not yet approved or passed)
 
@@ -68,4 +68,4 @@ After baseline approval, implementation authorization, and once actual repositor
 - [ ] Human review confirms reusable baseline; temporary artifacts moved out with links preserved.
 
 ## References
-[Contracts](../CONTRACTS.md) · [Architecture](../ARCHITECTURE.md) · [ADR index](../adr/README.md) · [Baseline workflow](../../workflow/establish-starter-baseline.md) · [Research workflow](../../workflow/research-open-question.md) · [Decision mapping](../../workflow/map-and-resolve-decisions.md) · [Review](../../workflow/review-and-retro.md).
+[Contracts](../CONTRACTS.md) · [Architecture](../ARCHITECTURE.md) · [ADR index](../adr/README.md) · [Issue tracker](../agents/issue-tracker.md).
