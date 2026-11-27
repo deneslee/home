@@ -15,7 +15,9 @@ test('renders the live counter and requests an increment', async () => {
   });
 
   const HomePage = Route.options.component;
-  if (!HomePage) throw new Error('Home page is missing');
+  if (!HomePage) {
+    throw new Error('Home page is missing');
+  }
 
   render(
     <ConvexProvider client={convexClient}>
@@ -29,7 +31,9 @@ test('renders the live counter and requests an increment', async () => {
   fireEvent.click(screen.getByRole('button', { name: 'Increment' }));
   await waitFor(() => {
     const call = increment.mock.calls.at(0);
-    if (!call) throw new Error('No increment mutation was called');
+    if (!call) {
+      throw new Error('No increment mutation was called');
+    }
     expect(getFunctionName(call[0])).toBe('counter:increment');
     expect(call[1]).toEqual({});
   });
