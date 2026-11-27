@@ -15,10 +15,10 @@ Reusable foundation, not a fully generic platform. Product domain remains separa
 apps/web/          # host, application modules, composition
 packages/ui/       # reusable presentation
 packages/convex/   # cohesive backend package
-packages/core/     # only if actual core mechanisms justify it
+packages/core/     # optional; not an approved package to create now
 ```
 
-Intended layout, not existing code. Q1–Q5, Q7, Q9–Q10, Q14, Q18–Q29. One Convex deployment per application environment initially; keep functions and internal helpers together. Use ordinary modules before local Convex Components, then distributed Components when justified. No package per backend capability.
+Intended layout, not existing code. The cohesive Convex package and its organization are accepted ([ADR-0004](adr/0004-cohesive-convex-package.md)); its specific data authority, client integration, SSR, authentication and hosting choices are not. Optional core is conditional, not a required package. Q1–Q5, Q7, Q9–Q10, Q14, Q18–Q29. One Convex deployment per application environment initially; keep functions and internal helpers together. Use ordinary modules before local Convex Components, then distributed Components when justified. No package per backend capability.
 
 ```mermaid
 flowchart TD
@@ -44,7 +44,7 @@ First-party and trusted third-party code only; distinct execution targets (brows
 | Persistence and async data | Convex authoritative for app data; official Query adapter and native hooks where useful |
 | Client collections | Evaluate TanStack DB selectively |
 | Client state | User prefers Zustand from the beginning; React/Router/native mechanisms also relevant |
-| Runtime | Selective SSR; Convex-first backend, Start for host concerns; one optimistic owner per operation; native security boundaries |
+| Runtime | Selective SSR is a provisional preference, not a hosting requirement; Convex-first backend, Start for host concerns; one optimistic owner per operation; native security boundaries |
 | Starter and tooling | Official Mantine template, pnpm workspaces, Vite+, latest compatible versions and lockfile |
 | Auth | Convex Auth / Better Auth shortlist; Clerk and WorkOS alternatives |
 | Hosting | Open; managed Convex Free candidate, Cloudflare Workers Free or Vercel Hobby candidates |

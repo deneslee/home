@@ -11,3 +11,5 @@
 | [ADR-0007 — Extension trust boundaries](0007-extension-trust-boundaries.md) | Accepted |
 
 Only consequential approved choices are Accepted. Deferred is intentionally non-blocking. Proposed requires explicit approval; supersede rather than rewrite accepted decisions. [Architecture](../ARCHITECTURE.md).
+
+**Historical provenance:** Q1–Q41 in ADR frontmatter refer to accepted questions from the original design session, not local questionnaire records. The accepted decisions and rationale are self-contained in these ADRs and architecture; do not search for missing Q1–Q41 files or infer their presence in Git history. Q42–Q68 are tracked in the current [stack](../questionnaires/technical-stack-review.md) and [engineering](../questionnaires/engineering-workflow-review.md) questionnaires.
