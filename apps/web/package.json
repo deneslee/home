@@ -12,6 +12,7 @@
     "vitest:watch": "vp test watch"
   },
   "dependencies": {
+    "@home/ui": "workspace:*",
     "@mantine/core": "catalog:",
     "@mantine/hooks": "catalog:",
     "@tanstack/react-router": "catalog:",

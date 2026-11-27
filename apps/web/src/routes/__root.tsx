@@ -1,8 +1,8 @@
 import mantineCoreStyles from '@mantine/core/styles.css?url';
 
+import { cssVariablesResolver, theme } from '@home/ui';
 import { createRootRoute, HeadContent, Scripts } from '@tanstack/react-router';
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
-import { theme } from '@/theme';
 
 export const Route = createRootRoute({
   head: () => ({
@@ -27,7 +27,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <MantineProvider theme={theme}>{children}</MantineProvider>
+        <MantineProvider cssVariablesResolver={cssVariablesResolver} theme={theme}>
+          {children}
+        </MantineProvider>
         <Scripts />
       </body>
     </html>
