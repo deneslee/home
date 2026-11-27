@@ -1,7 +1,7 @@
 # Project instructions
 
 ## Start here
-- Read [Context](CONTEXT.md) first. Then only what the task needs: [Architecture](docs/ARCHITECTURE.md), [Contracts](docs/CONTRACTS.md), [Remaining research](RESEARCH.md), relevant ADRs once any exist in `docs/adr/`.
+- Read [Glossary](GLOSSARY.md) first. Then only what the task needs: [Architecture](docs/ARCHITECTURE.md), [Contracts](docs/CONTRACTS.md), [Remaining research](RESEARCH.md), relevant ADRs once any exist in `docs/adr/`.
 
 ## Architecture invariants
 - Flat cohesive monorepo; hybrid modular organization, reusable UI, cohesive Convex package, minimal core separate from product domain only when justified. Explicit public exports, acyclic dependencies, meaningful mechanically enforced internal seams. Host owns environment-specific composition.
@@ -9,7 +9,7 @@
 - Technology preferences in [RESEARCH.md](RESEARCH.md) are not decisions until explicit human approval. Zero-cost constraint does not select a host. Do not change architecture/contracts silently; public contract changes need review.
 
 ## Scope and skills
-- `docs/ARCHITECTURE.md` is target architecture until code exists; then update it to match verified implementation (see [Context](CONTEXT.md) documentation lifecycle). `docs/PRODUCT.md` only once product/domain work is authorized.
+- `docs/ARCHITECTURE.md` is target architecture until code exists; then update it to match verified implementation (see [Glossary](GLOSSARY.md) documentation lifecycle). `docs/PRODUCT.md` only once product/domain work is authorized.
 
 ## Agent skills
 

@@ -1,4 +1,4 @@
-# Context
+# Glossary
 
 ## Goal
 Reusable technical foundation → extensible applications. Start small; grow through real modules and replacement needs. Not a generic application framework upfront.
