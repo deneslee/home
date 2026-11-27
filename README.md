@@ -1,6 +1,6 @@
 # home
 
-Personal web app monorepo: TanStack Start + Mantine + Convex, built with Vite+.
+Personal web app monorepo: TanStack Start + Mantine, built with Vite+.
 
 ## Prerequisites
 

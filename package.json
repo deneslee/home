@@ -16,8 +16,7 @@
     "knip": "knip",
     "check": "vp check",
     "check:fix": "vp check --fix",
-    "test": "pnpm run check && pnpm run knip && pnpm run vitest && pnpm run build",
-    "postinstall": "node scripts/link-skills.mjs"
+    "test": "pnpm run check && pnpm run knip && pnpm run vitest && pnpm run build"
   },
   "dependencies": {
     "@mantine/core": "9.8.2",
