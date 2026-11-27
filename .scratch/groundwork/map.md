@@ -9,7 +9,7 @@ A ready-to-implement **groundwork plan**: starter at repo root installs/runs/bui
 ## Notes
 
 - Plan only: tickets decide; `task` tickets only gather facts (no destructive changes to the working tree; use a throwaway copy/branch). Implementation happens all together after the map clears.
-- Implementation order: cleanup → dependencies → agent tooling → references. Decisions may run in parallel where unblocked.
+- Implementation order: dependencies → cleanup; agent tooling parallel; references/guardrail last (see spec). Decisions may run in parallel where unblocked.
 - Grilling tickets: call skills `grilling` + `domain-modeling`. Research: `research`, sources Context7 → `gh` → Exa.
 - Terms: [Glossary](../../docs/GLOSSARY.md). Prior decisions: [foundation spec](../foundation/spec.md).
 - taze run one-off (`pnpm dlx taze major`, allowed in `.claude/settings.json`; never `-w`), not added as a dependency.
@@ -23,10 +23,16 @@ A ready-to-implement **groundwork plan**: starter at repo root installs/runs/bui
 - [Agent tooling catalog](issues/06-agent-tooling-catalog.md): Context7 + `gh`, TanStack Intent, Mantine MCP, Convex MCP + skill subset, Modern Web Guidance; skip Vercel React, Convex plugin default, TS LSP, GitHub MCP.
 - [Starter health check](issues/01-starter-health-check.md): install fails on missing `vitest` catalog entry; then build/typecheck/vitest/lint pass; `check`/knip fail on CRLF + unignored agent dirs; no lockfile, Yarn CI, `.node-version` 24, stray `.1.gitignore`.
 - [Dependency report](issues/02-dependency-report.md): majors stylelint 18 (+scss config), jsdom 31, jest-dom 8; Mantine/builder-vite patches; keep vitest 5.1.1 (Vite+ pin); TS 7 fine; TanStack DB excludes dead; only peer gap storybook↔vite-plus. taze not run.
+- [Cleanup decisions](issues/03-cleanup-decisions.md): pnpm CI + lockfile, LF `.gitattributes`, merge `.1.gitignore`; remove Storybook, Renovate, visualizer, stylelint, template components; keep `test-utils`, `.vscode`; minimal README; package `home`.
+- [Agent tooling placement](issues/07-agent-tooling-placement.md): commit `.agents/skills` only, `SessionStart`-hook link script makes `.claude/skills`; keep all Pocock skills but `scaffold-exercises`; heavy MCP in subagents; local TanStack skills, no Intent; install with owning foundation ticket.
+- [Reference selection and access](issues/09-reference-selection.md): no clones or pins; agents search remotely (`gh`, GitHub MCP, DeepWiki, Sourcegraph); list merged into RESEARCH.md `Refs` line.
+- [Dependency policy](issues/04-dependency-policy.md): carets + lockfile, Mantine exact 9.8.2; jsdom 31, jest-dom 8; catalog vite/vite-plus/vitest; minimumReleaseAge 3d; toolchain pinned to Node 26; no updater.
+- [Docs guardrail](issues/10-docs-guardrail.md): `vp fmt --check` + `lychee --offline` as CI steps; no pre-commit hook.
+- [Groundwork implementation plan](spec.md): dependencies → cleanup → agent tooling (parallel) → references/guardrail; tickets 11-14 (11 dependencies, 12 cleanup, 13 agent tooling, 14 references + docs guardrail).
 
 ## Not yet specified
 
-- **Groundwork implementation plan**: final ordered spec + tickets once cleanup decisions, dependency policy, agent tooling placement and reference selection resolve.
+- None. Plan written: [spec](spec.md), tickets 11-14.
 
 ## Out of scope
 
