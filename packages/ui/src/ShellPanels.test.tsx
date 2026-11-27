@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { defaultShellPanelState, ShellFrame } from '@home/ui';
+import { defaultShellPanelState, GlobalNav, ShellFrame } from '@home/ui';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { expect, test } from 'vite-plus/test';
 import { MantineProvider } from '@mantine/core';
@@ -9,7 +9,7 @@ function Panels() {
   const [context, setContext] = useState(defaultShellPanelState);
   return (
     <ShellFrame
-      globalNav={null}
+      globalNav={(controls) => <GlobalNav {...controls} />}
       sidebar={({ compact }) => <p>{compact ? 'H' : 'Home link'}</p>}
       sidebarState={sidebar}
       onSidebarChange={(change) => setSidebar((state) => ({ ...state, ...change }))}
@@ -60,4 +60,30 @@ test('a panel can be undocked, resized within its bounds and reset', () => {
   expect(resize).toHaveAttribute('aria-valuenow', '360');
   fireEvent.doubleClick(resize);
   expect(resize).toHaveAttribute('aria-valuenow', '224');
+});
+
+test('phone drawers open from the header without desktop panel controls', () => {
+  const original = window.matchMedia;
+  window.matchMedia = (query) => ({
+    ...original(query),
+    matches: query.includes('max-width'),
+  });
+
+  try {
+    render(
+      <MantineProvider env="test">
+        <Panels />
+      </MantineProvider>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle navigation' }));
+    expect(screen.getByRole('dialog', { name: 'Navigation' })).toHaveTextContent('Home link');
+    expect(screen.queryByRole('separator')).not.toBeInTheDocument();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Context' }));
+    expect(screen.getByRole('dialog', { name: 'Context' })).toHaveTextContent('Context details');
+  } finally {
+    window.matchMedia = original;
+  }
 });

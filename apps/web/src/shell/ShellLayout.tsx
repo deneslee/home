@@ -5,9 +5,18 @@ import { navigationGroups, settingsLink, type NavigationItem } from './navigatio
 import { RouteContext } from './RouteContext';
 import { useShellPanels } from './useShellPanels';
 
-function NavigationLink({ item, compact }: { item: NavigationItem; compact: boolean }) {
+function NavigationLink({
+  item,
+  compact,
+  onNavigate,
+}: {
+  item: NavigationItem;
+  compact: boolean;
+  onNavigate?: () => void;
+}) {
   return (
     <NavLink
+      onClick={onNavigate}
       label={compact ? undefined : item.label}
       aria-label={compact ? item.label : undefined}
       title={compact ? item.label : undefined}
@@ -26,25 +35,29 @@ function NavigationLink({ item, compact }: { item: NavigationItem; compact: bool
   );
 }
 
-function toSidebarItem(item: NavigationItem, compact: boolean): SidebarGroup['items'][number] {
+function toSidebarItem(
+  item: NavigationItem,
+  compact: boolean,
+  onNavigate?: () => void
+): SidebarGroup['items'][number] {
   return {
     id: item.to,
-    link: <NavigationLink item={item} compact={compact} />,
-    children: item.children?.map((child) => toSidebarItem(child, compact)),
+    link: <NavigationLink item={item} compact={compact} onNavigate={onNavigate} />,
+    children: item.children?.map((child) => toSidebarItem(child, compact, onNavigate)),
   };
 }
 
-function ShellSidebar({ compact }: { compact: boolean }) {
+function ShellSidebar({ compact, onNavigate }: { compact: boolean; onNavigate?: () => void }) {
   const groups: readonly SidebarGroup[] = navigationGroups.map((group) => ({
     label: group.label,
-    items: group.items.map((item) => toSidebarItem(item, compact)),
+    items: group.items.map((item) => toSidebarItem(item, compact, onNavigate)),
   }));
 
   return (
     <Sidebar
       compact={compact}
       groups={groups}
-      settings={<NavigationLink item={settingsLink} compact={compact} />}
+      settings={<NavigationLink item={settingsLink} compact={compact} onNavigate={onNavigate} />}
     />
   );
 }
@@ -55,15 +68,8 @@ export function ShellLayout() {
   return (
     <ShellFrame
       {...panels}
-      globalNav={
-        <GlobalNav
-          sidebarOpen={panels.sidebarState.open}
-          onToggleSidebar={() => panels.onSidebarChange({ open: !panels.sidebarState.open })}
-          contextOpen={panels.contextState.open}
-          onToggleContext={() => panels.onContextChange({ open: !panels.contextState.open })}
-        />
-      }
-      sidebar={({ compact }) => <ShellSidebar compact={compact} />}
+      globalNav={(controls) => <GlobalNav {...controls} />}
+      sidebar={(view) => <ShellSidebar {...view} />}
       context={<RouteContext />}
     >
       <Outlet />

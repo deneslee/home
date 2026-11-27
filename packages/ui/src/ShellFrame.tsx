@@ -1,5 +1,15 @@
-import type { ReactNode } from 'react';
-import { AppShell, Burger, Button, Group, Stack, Text } from '@mantine/core';
+import { useState, type ReactNode } from 'react';
+import {
+  AppShell,
+  Burger,
+  Button,
+  Drawer,
+  Group,
+  Stack,
+  Text,
+  useMantineTheme,
+} from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import {
   ShellPanel,
   shellPanelWidths,
@@ -7,9 +17,21 @@ import {
   type ShellPanelState,
 } from './ShellPanel';
 
+interface PanelControls {
+  sidebarOpen: boolean;
+  contextOpen: boolean;
+  onToggleSidebar: () => void;
+  onToggleContext: () => void;
+}
+
+interface SidebarView {
+  compact: boolean;
+  onNavigate?: () => void;
+}
+
 interface ShellFrameProps {
-  globalNav: ReactNode;
-  sidebar: ReactNode | ((view: { compact: boolean }) => ReactNode);
+  globalNav: ReactNode | ((controls: PanelControls) => ReactNode);
+  sidebar: ReactNode | ((view: SidebarView) => ReactNode);
   context: ReactNode;
   sidebarState: ShellPanelState;
   contextState: ShellPanelState;
@@ -33,6 +55,25 @@ export function ShellFrame({
   onContextChange,
   children,
 }: ShellFrameProps) {
+  const { breakpoints } = useMantineTheme();
+  const phone = useMediaQuery(`(max-width: calc(${breakpoints.sm} - 0.1px))`);
+  const [drawer, setDrawer] = useState<{ panel: 'sidebar' | 'context'; open: boolean }>({
+    panel: 'sidebar',
+    open: false,
+  });
+  const sidebarOpen = phone ? drawer.open && drawer.panel === 'sidebar' : sidebarState.open;
+  const contextOpen = phone ? drawer.open && drawer.panel === 'context' : contextState.open;
+  const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }));
+
+  function toggleSidebar() {
+    if (phone) setDrawer({ panel: 'sidebar', open: !sidebarOpen });
+    else onSidebarChange({ open: !sidebarOpen });
+  }
+
+  function toggleContext() {
+    if (phone) setDrawer({ panel: 'context', open: !contextOpen });
+    else onContextChange({ open: !contextOpen });
+  }
   return (
     <AppShell
       header={{ height: 56 }}
@@ -40,11 +81,21 @@ export function ShellFrame({
       aside={{ width: dockedWidth(contextState), breakpoint: 'sm' }}
       padding="md"
     >
-      <AppShell.Header>{globalNav}</AppShell.Header>
-      {sidebarState.open && (
+      <AppShell.Header>
+        {typeof globalNav === 'function'
+          ? globalNav({
+              sidebarOpen,
+              contextOpen,
+              onToggleSidebar: toggleSidebar,
+              onToggleContext: toggleContext,
+            })
+          : globalNav}
+      </AppShell.Header>
+      {!phone && sidebarState.open && (
         <AppShell.Navbar
           id="shell-sidebar"
           component="div"
+          visibleFrom="sm"
           withBorder={false}
           w={sidebarState.collapsed ? shellPanelWidths.compact : sidebarState.width}
           zIndex={!sidebarState.docked || sidebarState.collapsed ? 102 : undefined}
@@ -57,10 +108,11 @@ export function ShellFrame({
           />
         </AppShell.Navbar>
       )}
-      {contextState.open && (
+      {!phone && contextState.open && (
         <AppShell.Aside
           id="shell-context"
           aria-label="Context"
+          visibleFrom="sm"
           withBorder={false}
           w={contextState.collapsed ? shellPanelWidths.compact : contextState.width}
           zIndex={!contextState.docked || contextState.collapsed ? 102 : undefined}
@@ -74,6 +126,27 @@ export function ShellFrame({
         </AppShell.Aside>
       )}
       <AppShell.Main>{children}</AppShell.Main>
+      {phone && (
+        <Drawer
+          id={drawer.panel === 'context' ? 'shell-context' : 'shell-sidebar'}
+          title={drawer.panel === 'context' ? 'Context' : 'Navigation'}
+          position={drawer.panel === 'context' ? 'right' : 'left'}
+          size="min(20rem, 88vw)"
+          opened={drawer.open}
+          closeButtonProps={{ 'aria-label': 'Close panel' }}
+          onClose={closeDrawer}
+          styles={{
+            content: { display: 'flex', flexDirection: 'column' },
+            body: { flex: 1, minHeight: 0, overflow: 'auto' },
+          }}
+        >
+          {drawer.panel === 'context'
+            ? context
+            : typeof sidebar === 'function'
+              ? sidebar({ compact: false, onNavigate: closeDrawer })
+              : sidebar}
+        </Drawer>
+      )}
     </AppShell>
   );
 }
