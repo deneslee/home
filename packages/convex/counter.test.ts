@@ -1,7 +1,6 @@
 // @vitest-environment edge-runtime
 import { convexTest } from 'convex-test';
 import { expect, test } from 'vitest';
-
 import { api } from './convex/_generated/api';
 import schema from './convex/schema';
 

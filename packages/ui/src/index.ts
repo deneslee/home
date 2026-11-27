@@ -1,2 +1,2 @@
-export { LiveCounter } from "./LiveCounter";
-export { cssVariablesResolver, theme } from "./theme";
+export { LiveCounter } from './LiveCounter';
+export { cssVariablesResolver, theme } from './theme';

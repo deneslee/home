@@ -1,4 +1,4 @@
-import { Button, Group, Paper, Stack, Text } from "@mantine/core";
+import { Button, Group, Paper, Stack, Text } from '@mantine/core';
 
 interface LiveCounterProps {
   value: number | undefined;
@@ -11,7 +11,7 @@ export function LiveCounter({ value, onIncrement }: LiveCounterProps) {
       <Stack gap="sm">
         <Text fw={600}>Live counter</Text>
         <Group justify="space-between">
-          <Text role="status">{value === undefined ? "Loading…" : value}</Text>
+          <Text role="status">{value === undefined ? 'Loading…' : value}</Text>
           <Button disabled={value === undefined} onClick={onIncrement}>
             Increment
           </Button>
