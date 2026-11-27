@@ -18,6 +18,9 @@ export const defaultShellPanelState: ShellPanelState = {
 
 export const shellPanelWidths = { minimum: 176, maximum: 360, compact: 52 };
 
+export function clampShellPanelWidth(width: number) {
+  return Math.min(shellPanelWidths.maximum, Math.max(shellPanelWidths.minimum, width));
+}
 export type ChangeShellPanel = (change: Partial<ShellPanelState>) => void;
 type PanelContent = ReactNode | ((view: { compact: boolean }) => ReactNode);
 
@@ -41,7 +44,7 @@ export function ShellPanel({ name, panel, onChange, content }: ShellPanelProps) 
   const direction = name === 'sidebar' ? 1 : -1;
 
   function resize(width: number) {
-    onChange({ width: Math.min(maximum, Math.max(minimum, width)) });
+    onChange({ width: clampShellPanelWidth(width) });
   }
 
   return (
