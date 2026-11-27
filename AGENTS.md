@@ -24,3 +24,6 @@ Default five canonical labels. See `docs/agents/triage-labels.md`.
 ### Domain docs
 
 Single-context: `docs/GLOSSARY.md` + `docs/adr/`. See `docs/agents/domain.md`.
+
+## Verification
+- Run `pnpm check` from the workspace root for the fast checks.

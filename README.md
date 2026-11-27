@@ -9,7 +9,9 @@ Personal web app monorepo: TanStack Start + Mantine, built with Vite+.
 
 ```sh
 pnpm install
-pnpm test
+pnpm dev
 ```
 
-Scripts live in `package.json`. Agents and contributors: start with [AGENTS.md](AGENTS.md).
+Run `pnpm check` for type checking, linting, format verification, unused-code analysis, tests, and build. Run `pnpm format:write` to apply formatting.
+
+Agents and contributors should start with [AGENTS.md](AGENTS.md).

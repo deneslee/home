@@ -5,22 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "vp run @home/web#dev",
-    "build": "vp run @home/web#build",
+    "build": "vp run --filter \"@home/*\" build",
     "preview": "vp run @home/web#preview",
-    "typecheck": "vp run @home/web#typecheck",
-    "lint": "vp run @home/web#lint",
-    "format:test": "vp run @home/web#format:test",
-    "format:write": "vp run @home/web#format:write",
-    "vitest": "vp run @home/web#vitest",
+    "typecheck": "vp run --filter \"@home/*\" typecheck",
+    "lint": "vp lint",
+    "format:test": "vp fmt --check",
+    "format:write": "vp fmt",
+    "vitest": "vp run --filter \"@home/*\" vitest",
     "vitest:watch": "vp run @home/web#vitest:watch",
     "knip": "knip",
-    "check": "vp run @home/web#check",
-    "check:fix": "vp run @home/web#check:fix",
-    "test": "pnpm run check && pnpm run knip && pnpm run vitest && pnpm run build"
+    "check": "vp run -w typecheck && vp run -w lint && vp run -w format:test && vp run -w knip && vp run -w vitest && vp run -w build",
+    "check:fix": "vp check --fix",
+    "test": "pnpm run check"
   },
   "devDependencies": {
     "vite-plus": "catalog:",
-    "knip": "catalog:"
+    "knip": "catalog:",
+    "oxc-config-mantine": "catalog:"
   },
   "packageManager": "pnpm@12.23.0",
   "engines": {

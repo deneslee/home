@@ -8,13 +8,8 @@
     "build": "vp build",
     "preview": "vp preview",
     "typecheck": "tsc --noEmit",
-    "lint": "vp lint",
-    "format:test": "vp fmt --check",
-    "format:write": "vp fmt",
     "vitest": "vp test run",
-    "vitest:watch": "vp test watch",
-    "check": "vp check",
-    "check:fix": "vp check --fix"
+    "vitest:watch": "vp test watch"
   },
   "dependencies": {
     "@mantine/core": "catalog:",
@@ -33,7 +28,6 @@
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "jsdom": "catalog:",
-    "oxc-config-mantine": "catalog:",
     "postcss": "catalog:",
     "postcss-preset-mantine": "catalog:",
     "postcss-simple-vars": "catalog:",
