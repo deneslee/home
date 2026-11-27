@@ -28,3 +28,4 @@ Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
 - **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
 - **Claim**: set `Status: claimed` and save before any work.
 - **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.
+- **Research findings**: the subagent writes one file, `docs/research/YYYY-MM-DD-<slug>.md`, in the main checkout (no worktree, no branch, no push); the ticket's Answer links that file.

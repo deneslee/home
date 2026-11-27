@@ -9,7 +9,7 @@ Which skills, plugins and MCP servers exist per stack area, and which are high q
 
 ## Answer
 
-Findings: branch `research/agent-tooling-catalog` (4e0c2e1), file `docs/research/2026-11-27-agent-tooling-catalog.md`. Proposals only; placement decided in Agent tooling placement.
+Findings: [2026-11-27-agent-tooling-catalog.md](../../../docs/research/2026-11-27-agent-tooling-catalog.md). Proposals only; placement decided in Agent tooling placement.
 
 - React: skip Vercel react-best-practices (21/70 rules Next/RSC/SWR-bound); no official React skill; community React 19 skills conflict with Query/Convex fetching. Use react.dev llms.txt via Context7.
 - TypeScript: official `typescript-lsp` plugin broken on TS 7 (no `tsserver`); community alternatives immature.

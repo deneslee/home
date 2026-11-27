@@ -9,7 +9,7 @@ Which candidate reference repos are alive and match the stack (TanStack Start 1.
 
 ## Answer
 
-Findings: branch `research/reference-repo-health` (a5eb806), file `docs/research/2026-11-27-reference-repo-health.md`. No repo matches full stack; none targets Node 26.
+Findings: [2026-11-27-reference-repo-health.md](../../../docs/research/2026-11-27-reference-repo-health.md). No repo matches full stack; none targets Node 26.
 
 - Keep: TanStack Trellaux (canonical Convex + Query + SSR router wiring; adapter pinned alpha); Mantine TanStack Start template (Mantine 9.8 + Vite+ config, single app, Yarn); convex-meetings (best real Vite+ + pnpm 12 monorepo: `vp` CI, convex-test, `exports` maps; different data/auth/UI stack); Plutus (narrow: Better Auth SSR token handling).
 - Skip: richardsolomou template (duplicate of Trellaux, no tests), Kickstart (stale, pre-1.0), create-convex-monorepo (Turbo generator), turbo-expo-nextjs-clerk (wrong stack).

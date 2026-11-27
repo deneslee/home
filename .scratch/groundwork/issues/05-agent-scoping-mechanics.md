@@ -9,7 +9,7 @@ How can Claude Code (and AGENTS.md-compatible agents) scope skills, plugins and 
 
 ## Answer
 
-Findings: branch `research/agent-scoping-mechanics` (d0e2d9f), file `docs/research/2026-11-27-agent-scoping-mechanics.md`.
+Findings: [2026-11-27-agent-scoping-mechanics.md](../../../docs/research/2026-11-27-agent-scoping-mechanics.md).
 
 - Load-on-relevance: nested `<dir>/.claude/skills` and subdir `CLAUDE.md`/`AGENTS.md` load when Claude first touches files there; `.claude/rules` with `paths:`; subagent inline `mcpServers` connect only for that subagent.
 - Not scoped: plugins (`enabledPlugins` user/project/local only, no per-directory; project enable still needs per-clone install); `.mcp.json` root-only (tool names + server instructions load at startup even with tool search).
