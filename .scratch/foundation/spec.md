@@ -34,8 +34,8 @@ Out of scope: auth, remote access, deployment/hosting, GitHub Pages, slow checks
 | Boundaries | Package `exports` + TS resolution; lint bans relative escapes across packages, `ui` importing host/convex, deep imports. Dependency-cruiser deferred |
 | Tests | Vitest via `vp test`; jsdom + Testing Library for `ui`/`web`; `convex-test` (edge-runtime) for `convex`; one test per boundary. No Playwright |
 | Check tiers | Fast checks only (typecheck, lint, fmt, Knip, unit + `convex-test`, build) locally and in one GitHub Actions workflow |
-| Agent tooling | Convex/Mantine skills and MCP land with their packages (directory-scoped skills; heavy MCP behind subagents). Research order: Context7 → `gh` → Exa. Full agent-tooling setup is follow-on |
-| Reference repos | Cloned outside repo, `C:\_DEV\refs\<repo>@<sha>` |
+| Agent tooling | Per [Agent tooling placement](../groundwork/issues/07-agent-tooling-placement.md): skills committed in each package's `.agents/skills`, linked into sibling `.claude/skills` by `scripts/link-skills.mjs` (SessionStart hook). Web: copied TanStack Router/Start skills (no Intent), Modern Web Guidance. UI: `mantine-form`; official `@mantine/mcp-server` only in a subagent. Convex: `get-convex/agent-skills` subset; Convex MCP only in a subagent. CI: `github/awesome-copilot` `github-actions-hardening`. No root `.mcp.json`. Research order: Context7 → DeepWiki/`gh` → Exa |
+| Reference repos | Per [Reference selection](../groundwork/issues/09-reference-selection.md): no clones, no pins. List: `Refs` line in [RESEARCH.md](../../docs/RESEARCH.md). Read remotely: DeepWiki first, then `gh` (DeepWiki misses example dirs such as Trellaux and unindexed repos). Each ticket names its reference |
 
 ## Follow-on (not this spec)
 Tooling deep dive (react-doctor, taze, fallow, `vp run` caching, lint rules) · Convex deep dive · agent-tooling setup · density setting · slow checks / UI catalog / Pages · auth, hosting, remote access.

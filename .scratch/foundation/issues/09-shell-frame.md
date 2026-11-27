@@ -8,4 +8,6 @@ Generic shell components in `@home/ui` (props/data driven); host composes them i
 
 Host owns typed nav config (groups, icons, typed `to`) and a placeholder settings route. No product content.
 
+Reference: Mantine AppShell docs/examples (`mantinedev/mantine` `apps/mantine.dev/src/app-shell-examples/`, `pages/core/app-shell.mdx`) via DeepWiki or the Mantine subagent's MCP.
+
 Done: all routes render inside shell; nav config drives sidebar; ui tests for components.

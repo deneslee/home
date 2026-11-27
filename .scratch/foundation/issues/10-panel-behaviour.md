@@ -10,4 +10,6 @@ Shared panel model for sidebar (left) and context bar (right):
 - dock: docked (pushes content) | undocked (overlays, higher z);
 - resize only when expanded; min/max; double-click resets.
 
+Reference: Mantine `ResizableAppShell` (`useAppShellResize` via `resize` prop), `CollapseDesktop` (`navbar.collapsed.desktop`/`.mobile`); Lightdash `AppNavigationShell.tsx` for persisted widths (see [reference repo health](../../../docs/research/2026-11-27-reference-repo-health.md)).
+
 Done: ui tests cover state transitions; manual browser check.
