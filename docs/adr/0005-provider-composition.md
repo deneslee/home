@@ -1,28 +1,35 @@
 ---
 id: ADR-0005
-title: Application-owned composition and capability interfaces
-status: accepted
+title: Provider composition and contract ownership
+status: Accepted
+date: '2026-11-26'
 questions:
 - Q15
 - Q21
 - Q22
+- Q23
+- Q30
 - Q31
 - Q32
 - Q33
 - Q34
 - Q35
 - Q38
-date: '2026-11-26'
 ---
 
-# Application-owned composition and capability interfaces
+# Provider composition and contract ownership
 
-Capabilities own small behavioral interfaces when justified; host selects concrete providers at environment-specific composition points. Defaults obey the same contract as alternatives, with explicit replacement and compatibility checks.
+## Context
+The starter must support reuse and maintainability without speculative infrastructure. Relevant constraints and alternatives below.
 
-**Consequences:** No automatic overrides, global mixed-runtime registry or core dependency on concrete providers.
+## Decision
+Capability/host module owns its contract; the application owns concrete provider selection and environment-specific composition. Use direct imports or explicit injection; default and alternative providers share a small behavioral interface at an actual replacement seam. Optional/provider-specific features remain explicit. Cardinality varies per capability; replacement must be explicit and compatible.
+
+## Alternatives considered
+Central contracts/core-owned defaults; universal DI/registry; universal interfaces; automatic replacement.
+
+## Consequences
+No registry or DI framework by default. Interfaces introduced only on evidence; no concrete provider API is approved.
 
 ## Evidence
-- [R012 — Monorepo patterns and simplicity](../planning/milestones/M0-technical-foundation-design/R012-monorepo-patterns.md)
-- [R08 — Extension runtime feasibility](../planning/research/R08-extension-feasibility.md) (planned/deferred; not completed evidence)
-
-Historical selections: [Q15](../planning/archive/M0/grilling-record.md#q15), [Q21](../planning/archive/M0/grilling-record.md#q21), [Q22](../planning/archive/M0/grilling-record.md#q22), [Q31](../planning/archive/M0/grilling-record.md#q31), [Q32](../planning/archive/M0/grilling-record.md#q32), [Q33](../planning/archive/M0/grilling-record.md#q33), [Q34](../planning/archive/M0/grilling-record.md#q34), [Q35](../planning/archive/M0/grilling-record.md#q35), [Q38](../planning/archive/M0/grilling-record.md#q38).
+- [Research and rationale](../research/2026-11-26-simplicity-principles.md).
