@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vp run @home/web#dev",
+    "dev": "vp run --parallel --filter \"@home/web\" --filter \"@home/convex\" dev",
     "build": "vp run --filter \"@home/*\" build",
     "preview": "vp run @home/web#preview",
     "typecheck": "vp run --filter \"@home/*\" typecheck",

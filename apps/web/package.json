@@ -12,6 +12,11 @@
     "vitest:watch": "vp test watch"
   },
   "dependencies": {
+    "@convex-dev/react-query": "catalog:",
+    "@home/convex": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router-ssr-query": "catalog:",
+    "convex": "catalog:",
     "@home/ui": "workspace:*",
     "@mantine/core": "catalog:",
     "@mantine/hooks": "catalog:",

@@ -13,7 +13,7 @@
     }
   },
   "scripts": {
-    "dev": "convex dev",
+    "dev": "convex dev --local-cloud-port 3210 --local-site-port 3211",
     "typecheck": "tsc --noEmit",
     "vitest": "vp test run"
   },
