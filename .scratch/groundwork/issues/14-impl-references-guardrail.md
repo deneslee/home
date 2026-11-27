@@ -1,6 +1,6 @@
 # 14 References and docs guardrail
 
-Status: needs-triage
+Status: resolved
 Type: task
 Blocked by: 12
 
@@ -9,3 +9,7 @@ Blocked by: 12
 - Fix any link breakage lychee finds.
 
 Done: CI green incl. link check.
+
+## Answer
+
+Done 2026-11-27 in `b2f3582`, review fixes `91e79fe`. RESEARCH.md `Refs`: Plutus marked Better Auth only, Vite+ monorepo template and Mantine AppShell examples added, richardsolomou dropped. CI: lychee `--offline` on `./**/*.md` excluding `node_modules`, `.claude`; `vp fmt --check` runs inside `pnpm test` (`vp check`), so no separate step. No breakage found. CI green on `91e79fe`.

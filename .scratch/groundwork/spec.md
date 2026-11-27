@@ -1,6 +1,6 @@
 # Groundwork implementation plan
 
-Status: needs-triage
+Status: resolved
 
 Implements the [groundwork map](map.md) destination. Decisions live in the map's tickets; this spec orders them. Terms: [Glossary](../../docs/GLOSSARY.md).
 

@@ -1,6 +1,6 @@
 # 12 Cleanup
 
-Status: needs-triage
+Status: resolved
 Type: task
 Blocked by: 11
 
@@ -15,3 +15,7 @@ Apply [Cleanup decisions](03-cleanup-decisions.md) and [Starter health check](01
 - Keep `test-utils`, `.vscode` minus Storybook/stylelint entries. Minimal README (what, Node 26 + pnpm, link `AGENTS.md`). Package name `home`.
 
 Done: `pnpm install --frozen-lockfile` and `pnpm test` pass.
+
+## Answer
+
+Done 2026-11-27 in `509f8db`, review fixes `91e79fe`. All listed deletions; index route placeholder + `src/smoke.test.tsx`; `.gitattributes` LF. Renormalize made no change (index already LF under `core.autocrlf=true`), so no own commit; working copy refreshed with `git checkout-index --force --all`. `esbuild` kept in `allowBuilds`: vite-plus-core and TanStack Start depend on it. knip ignores only `.agents/**` (+ hook script): `.claude/**`, `.scratch/**` matched nothing. CI: `.github/workflows/ci.yml`. Frozen install + `pnpm test` pass; CI green.

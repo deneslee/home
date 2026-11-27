@@ -29,6 +29,7 @@ A ready-to-implement **groundwork plan**: starter at repo root installs/runs/bui
 - [Dependency policy](issues/04-dependency-policy.md): carets + lockfile, Mantine exact 9.8.2; jsdom 31, jest-dom 8; catalog vite/vite-plus/vitest; minimumReleaseAge 3d; toolchain pinned to Node 26; no updater.
 - [Docs guardrail](issues/10-docs-guardrail.md): `vp fmt --check` + `lychee --offline` as CI steps; no pre-commit hook.
 - [Groundwork implementation plan](spec.md): dependencies → cleanup → agent tooling (parallel) → references/guardrail; tickets 11-14 (11 dependencies, 12 cleanup, 13 agent tooling, 14 references + docs guardrail).
+- Groundwork implemented 2026-11-27 (tickets [11](issues/11-impl-dependencies.md)-[14](issues/14-impl-references-guardrail.md) resolved, CI green on `91e79fe`). Pushed to `main`, not `dev` as spec Notes said.
 
 ## Not yet specified
 
