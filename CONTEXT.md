@@ -5,7 +5,7 @@ Reusable technical foundation → extensible applications. Start small; grow thr
 
 ## Requirements
 - Initially one user; browser access from desktop and phone; zero recurring hosting cost, no paid fallback. GitHub Student Developer Pack available; Azure only at no cost.
-- Product intent, domain model, features and actual UI design separate from foundation.
+- Product intent, domain model, features and actual UI design separate from foundation. Earlier UI shell idea (global nav/search, sidebar, context bar, chatbot) is product scope, deferred.
 - Use existing starter/reference implementations; avoid rebuilding framework capabilities.
 
 ## Terms
@@ -15,6 +15,9 @@ Reusable technical foundation → extensible applications. Start small; grow thr
 | Module | Cohesive capability with private internals and a small interface; not necessarily a package |
 | Package | Independently consumable workspace boundary |
 | Technical core | Shared technical mechanisms, not product rules or concrete provider defaults |
+| Capability | Functionality a module offers; owns its behavioral contract |
+| Seam | Place where behavior can vary without editing callers |
+| Adapter | Concrete implementation satisfying a seam |
 | Provider | Implementation of a capability at an intentional replacement seam |
 | Extension | Trusted contribution to a host; may provide a capability, provider or UI contribution |
 

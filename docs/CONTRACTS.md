@@ -8,7 +8,7 @@ Settled architectural rules. No concrete API signatures, schemas, state/permissi
 | Modules | Meaningful internal seams; private implementation; no requirement to export every helper |
 | UI | Independent of host/product modules and backend internals |
 | Core | If present, no host/UI/product or concrete provider dependencies |
-| Convex | Cohesive package; consumers use supported public/generated API entry points, not backend implementation files |
+| Convex | Cohesive package; consumers use supported public/generated API entry points, not backend implementation files. Separate public vs internal functions; validate arguments; authorize server-side in every function (identity ≠ authorization; route guards insufficient) |
 | Runtimes | Explicit execution target; runtime-safe exports/imports; protect secrets, no incompatible execution. Public entry points ≠ permission grants; native runtime/security boundaries |
 | Capabilities | Contract owned by capability; small common behavioral interface at deliberate seam + explicit optional capabilities + provider-specific features outside common contract. No universal/giant optional interface |
 | Providers | Host owns selection at runtime-appropriate composition points; same contract for default and alternative; validate compatibility before explicit replacement; cardinality per capability |
