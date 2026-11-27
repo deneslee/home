@@ -1,0 +1,35 @@
+# Remaining research
+
+Only unresolved choices. **Preferences ≠ final decisions.** Findings below from prior session; no new compatibility testing. Resolve the minimum needed to start; research later modules when actually working on them.
+
+## Start now — starter/toolchain (provisional)
+Preferred: React/TypeScript, official Mantine TanStack Start starter, pnpm workspaces, Vite+/Oxc, local Convex; latest compatible versions + lockfile. Confirm runtime/Node and peer compatibility; pin starter source commit; preserve applicable Yarn catalogs/resolutions when migrating to pnpm. Verify workspace scripts, persistent dev processes, codegen order and `_generated` commit policy. No Turbo/Nx unless Vite+ insufficient. Establish a minimal running baseline, not a full tooling study.
+
+Refs: [Mantine starter](https://github.com/mantinedev/mantine-tanstack-start-template) · [Trellaux](https://github.com/TanStack/router/tree/main/examples/react/start-convex-trellaux) · [Plutus](https://github.com/mashafrancis/plutus) · [Convex meetings](https://github.com/saranatour1/convex-meetings) · [Convex starter](https://github.com/richardsolomou/template-tanstack-start-convex) · [pnpm](https://pnpm.io/workspaces) · [Vite+](https://viteplus.dev/) · [Vite+ tasks](https://viteplus.dev/guide/run)
+
+## By module — only as needed
+
+| Area | Preferred direction / remaining question |
+|---|---|
+| Convex + Query | Convex authoritative for app data; external authority explicit. Official Query adapter + native hooks; native pagination alongside adapter. Verify SSR/loaders, auth before protected loaders, logout/subscription cleanup, exact staleTime/retry/gcTime semantics (prior notes disagree). Reactive reads generally need no manual invalidation; actions not reactive, external HTTP different. |
+| TanStack DB | Evaluate early in relevant data module, adopt selectively. Local queries ≠ backend queries. Verify scope, identity, memory, authorization, joins, write mapping, transaction boundaries (multiple calls not automatically atomic), rollback; avoid duplicate optimism. |
+| Client state | User prefers Zustand from start; React local, Router URL/navigation, Query async state, Zustand shared client state. Confirm need, SSR-safe lifetime; no duplicate server data. |
+| App/server | Selective SSR; Convex-first backend, Start server host concerns. Compare SPA/all-SSR; verify per-request client/cache/store identity, hydration, import protection, backend authorization independent of route guards; one optimistic owner per operation (none by default). |
+| Auth | Convex Auth vs Better Auth; Clerk/WorkOS alternatives. Verify runtime, sessions, identity ownership, server authorization, migration and free terms. |
+| Hosting | Open: Convex Free + Cloudflare Workers Free or Vercel Hobby leading candidates. Compare self-hosting/student credits; Azure only free. Verify current limits, eligibility, quota exhaustion, no surprise charges, auth/SSR compatibility, domains, backup, credit expiry, operating costs and desktop/phone access. GitHub Pages static-only; local Convex development only. No paid fallback. |
+| Config | Provisional separate dev/prod, previews on demand, native validated env config; browser public vs Start secrets vs Convex credentials; owning module config, host provider selection; confirm isolation (no prod data/credentials in dev). |
+| Quality | Mechanical checks required; tools unanswered. Native TS/exports/import protection/Oxlint first; dependency-cruiser if needed. Candidate Vitest, convex-test, Testing Library, focused Playwright; behavior-first TDD; lean GitHub Actions, verified scripts, lightweight Git. Verify relative import restrictions, simulated vs real local Convex tests, codegen drift; align local/CI checks, no arbitrary coverage threshold. Confirm minimal useful checks as code exists. |
+| Agents/docs | Use existing skills on demand; native Pocock setup, thin AGENTS/CLAUDE instructions, scoped package instructions only when needed. Exact config, instruction precedence/discovery smoke test, tracker/skill compatibility, broader engineering conventions and validation gates open. Markdown, simple Mermaid; no HTML now. |
+| Extensions | Non-blocking. Revisit only when concrete need: runtime feasibility, contribution contract, compatibility, scope, trust/isolation, install/activation, data migrations and recovery. No SDK/registry now. |
+
+## Source entry points
+- Data/runtime: [Convex + Query](https://docs.convex.dev/client/tanstack/tanstack-query/) · [Convex + Start](https://docs.convex.dev/client/tanstack/tanstack-start) · [TanStack DB adapter](https://tanstack.com/db/latest/docs/collections/convex-collection) · [Convex runtimes](https://docs.convex.dev/functions/runtimes) · [Start execution model](https://tanstack.com/start/latest/docs/framework/react/guide/execution-model) · [Zustand](https://zustand.docs.pmnd.rs/)
+- Runtime: [Selective SSR](https://tanstack.com/start/latest/docs/framework/react/guide/selective-ssr) · [Import protection](https://tanstack.com/start/latest/docs/framework/react/guide/import-protection)
+- Auth/hosting: [Convex Auth](https://docs.convex.dev/auth/convex-auth) · [Better Auth integration](https://labs.convex.dev/better-auth) · [Convex pricing](https://www.convex.dev/pricing) · [Workers](https://developers.cloudflare.com/workers/platform/pricing/) · [Vercel Hobby](https://vercel.com/docs/plans/hobby) · [Student Pack](https://education.github.com/pack) · [Azure Students](https://azure.microsoft.com/en-us/free/students) · [Start hosting](https://tanstack.com/start/latest/docs/framework/react/guide/hosting) · [Convex self-hosting](https://docs.convex.dev/self-hosting)
+- Tools: [Convex testing](https://docs.convex.dev/testing/convex-test) · [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) · [Pocock skills](https://www.aihero.dev/skills) · [Convex skills](https://docs.convex.dev/ai/agent-skills) · [TanStack Intent](https://tanstack.com/intent/latest/docs/overview) · [Mantine MCP](https://mantine.dev/llms.txt) · [AGENTS.md](https://agents.md/) · [Pocock upstream](https://github.com/mattpocock/skills)
+- Extensions: [Vite bundling](https://vite.dev/guide/features.html) · [Convex Components](https://docs.convex.dev/components/authoring) · [SemVer](https://semver.org/)
+- Source indexes: [TanStack llms.txt](https://tanstack.com/llms.txt) · [Convex llms.txt](https://www.convex.dev/llms.txt)
+- Additional starter leads (original AI notes, not independently verified): [Kickstart](https://github.com/Balastrong/kickstart) · [create-convex-monorepo](https://github.com/adamtrip-solutions/create-convex-monorepo)
+- Prior repository/design patterns: [Architecture references](docs/research/ARCHITECTURE-REFERENCES.md).
+
+Record only useful new findings; use dated research files for investigations that warrant them. Once decided, update durable [architecture](docs/ARCHITECTURE.md)/[contracts](docs/CONTRACTS.md); create ADR only for a new consequential decision. Remove resolved working items. No questionnaire history.
