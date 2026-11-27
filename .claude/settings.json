@@ -1,5 +1,10 @@
 {
     "disableClaudeAiConnectors": true,
     "syncClaudeAiSkills": false,
-    "syncClaudeAiPlugins": false
+    "syncClaudeAiPlugins": false,
+    "permissions": {
+        "allow": [
+            "Bash(pnpm dlx taze major)"
+        ]
+    }
 }
