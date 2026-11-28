@@ -13,7 +13,7 @@
     }
   },
   "scripts": {
-    "dev": "convex dev --local-cloud-port 3210 --local-site-port 3211",
+    "dev": "node --env-file=.env.development ./node_modules/convex/bin/main.js dev --local-cloud-port 3210 --local-site-port 3211",
     "typecheck": "tsc --noEmit",
     "vitest": "vp test run"
   },
