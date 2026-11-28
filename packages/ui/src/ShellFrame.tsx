@@ -177,7 +177,7 @@ export function GlobalNav({
   megaMenu,
 }: GlobalNavProps) {
   return (
-    <Group h="100%" px="md">
+    <Group h="100%" px={{ base: 'xs', sm: 'md' }} gap={6} wrap="nowrap">
       <Burger
         aria-controls="shell-sidebar"
         aria-expanded={sidebarOpen}
