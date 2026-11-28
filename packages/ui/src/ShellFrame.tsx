@@ -41,7 +41,9 @@ interface ShellFrameProps {
 }
 
 function dockedWidth(panel: ShellPanelState) {
-  if (!panel.open || !panel.docked) return 0;
+  if (!panel.open || !panel.docked) {
+    return 0;
+  }
   return panel.collapsed ? shellPanelWidths.compact : panel.width;
 }
 
@@ -66,13 +68,19 @@ export function ShellFrame({
   const closeDrawer = () => setDrawer((current) => ({ ...current, open: false }));
 
   function toggleSidebar() {
-    if (phone) setDrawer({ panel: 'sidebar', open: !sidebarOpen });
-    else onSidebarChange({ open: !sidebarOpen });
+    if (phone) {
+      setDrawer({ panel: 'sidebar', open: !sidebarOpen });
+    } else {
+      onSidebarChange({ open: !sidebarOpen });
+    }
   }
 
   function toggleContext() {
-    if (phone) setDrawer({ panel: 'context', open: !contextOpen });
-    else onContextChange({ open: !contextOpen });
+    if (phone) {
+      setDrawer({ panel: 'context', open: !contextOpen });
+    } else {
+      onContextChange({ open: !contextOpen });
+    }
   }
   return (
     <AppShell

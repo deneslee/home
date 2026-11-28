@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react';
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { ActionIcon, Box, Group, Stack } from '@mantine/core';
 
 export interface ShellPanelState {
@@ -65,7 +64,9 @@ export function ShellPanel({ name, panel, onChange, content }: ShellPanelProps) 
           name === 'context' ? '1px solid var(--mantine-color-default-border)' : undefined,
       }}
       onPointerEnter={() => {
-        if (panel.collapsed) setHovering(true);
+        if (panel.collapsed) {
+          setHovering(true);
+        }
       }}
       onPointerLeave={() => setHovering(false)}
     >
@@ -113,17 +114,23 @@ export function ShellPanel({ name, panel, onChange, content }: ShellPanelProps) 
             touchAction: 'none',
           }}
           onPointerDown={(event) => {
-            if (event.button !== 0) return;
+            if (event.button !== 0) {
+              return;
+            }
             dragStart.current = { x: event.clientX, width: panel.width };
             event.currentTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={(event) => {
             const start = dragStart.current;
-            if (start) resize(start.width + (event.clientX - start.x) * direction);
+            if (start) {
+              resize(start.width + (event.clientX - start.x) * direction);
+            }
           }}
           onPointerUp={(event) => {
             const start = dragStart.current;
-            if (start) resize(start.width + (event.clientX - start.x) * direction);
+            if (start) {
+              resize(start.width + (event.clientX - start.x) * direction);
+            }
           }}
           onLostPointerCapture={() => {
             dragStart.current = undefined;

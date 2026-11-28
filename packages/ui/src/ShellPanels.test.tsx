@@ -64,10 +64,11 @@ test('a panel can be undocked, resized within its bounds and reset', () => {
 
 test('phone drawers open from the header without desktop panel controls', () => {
   const original = window.matchMedia;
-  window.matchMedia = (query) => ({
-    ...original(query),
-    matches: query.includes('max-width'),
-  });
+  window.matchMedia = (query) => {
+    const media = original(query);
+    Object.defineProperty(media, 'matches', { value: query.includes('max-width') });
+    return media;
+  };
 
   try {
     render(
