@@ -53,7 +53,7 @@ export default defineConfig({
     jsPlugins: ['./scripts/workspace-lint.mjs'],
     rules: {
       ...oxlint.rules,
-      'workspace/no-relative-package-escape': 'error',
+      'workspace/package-import-boundaries': 'error',
       'eslint/no-restricted-imports': ['error', publicExportsOnly],
     },
   },

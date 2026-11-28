@@ -6,7 +6,7 @@ const workspaceRoot = fileURLToPath(new URL('../', import.meta.url));
 export default {
   meta: { name: 'workspace' },
   rules: {
-    'no-relative-package-escape': {
+    'package-import-boundaries': {
       meta: { schema: [] },
       create(context) {
         const filename = context.filename;
@@ -18,14 +18,14 @@ export default {
           const specifier = source?.value;
           if (typeof specifier !== 'string') return;
 
-          if (
-            area === 'packages' &&
-            name === 'ui' &&
-            /^@home\/(web|convex)(\/|$)/.test(specifier)
-          ) {
+          const uiDependsOnHostOrBackend =
+            name === 'ui' && /^@home\/(web|convex)(\/|$)/.test(specifier);
+          const backendDependsOnHostOrUi =
+            name === 'convex' && /^@home\/(web|ui)(\/|$)/.test(specifier);
+          if (area === 'packages' && (uiDependsOnHostOrBackend || backendDependsOnHostOrUi)) {
             context.report({
               node: source,
-              message: 'The UI package must be independent of the host and backend.',
+              message: `Package @home/${name} cannot depend on ${specifier}.`,
             });
           }
 
