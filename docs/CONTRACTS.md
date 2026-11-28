@@ -1,6 +1,6 @@
 # Contracts
 
-Settled architectural rules. No concrete API signatures, schemas, state/permission model or extension protocol approved. Review now; automate checks as tooling is established.
+Architectural rules and the public interfaces implemented by the local foundation.
 
 | Boundary | Contract |
 |---|---|
@@ -14,8 +14,22 @@ Settled architectural rules. No concrete API signatures, schemas, state/permissi
 | Providers | Host owns selection at runtime-appropriate composition points; same contract for default and alternative; validate compatibility before explicit replacement; cardinality per capability |
 | Extensions | Trusted executable code only; no sandbox claim. Install/activate ≠ default replacement; core invariants unchanged. Required missing/incompatible provider fails clearly; optional failure isolated where feasible. No silent fallback changing security/data semantics. Persistent data deletion separate from uninstall |
 
+## Foundation interfaces
+
+| Package | Public interface |
+|---|---|
+| `@home/ui` | Theme, CSS variable resolver, reusable shell and counter components, and shell panel state definitions through the package root |
+| `@home/convex/api` | Generated Convex function references. The local fixture exposes `counter.value` and `counter.increment`, each with an empty argument object |
+| `@home/convex/dataModel` | Generated, type-only model definitions |
+
+The Convex fixture uses a single counter table and public functions with argument validation. It runs locally without authentication. Product functions that handle protected resources must enforce authorization in Convex.
+
+The host owns theme provider composition, stylesheets and route context. The UI package supplies semantic theme defaults and accepts native Mantine composition where the host needs it. Further public prop restrictions require review.
+
+The host owns persisted desktop preferences. The `home-shell-panels` cookie stores sidebar and context width, collapsed, docked and open values. The root loader validates fields and applies defaults, and the per-request store initializes from the validated snapshot. Phone drawers keep session-only UI state.
+
 ## Enforcement
-- Package exports and import graph; check forbidden dependencies, relative deep imports, cycles, meaningful internal/runtime seams. No rule for every folder; exact enforcement tooling open.
+- pnpm and TypeScript resolve package exports. Root Oxlint rejects private package imports, relative imports that escape a package and imports between the host and packages that violate the dependency direction. UI and Convex are independent packages.
 - Behavioral compatibility tests at actual replaceable interfaces. Native security mechanisms first; stronger isolation only on evidence. Concrete permissions, migrations, failure handling and lifecycle APIs deferred.
 - No extra abstraction or package solely to satisfy a naming convention. Extract where a real boundary warrants it.
 

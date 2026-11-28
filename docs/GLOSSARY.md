@@ -28,15 +28,15 @@ Reusable technical foundation → extensible applications. Start small; grow thr
 | Fast checks | Typecheck, lint, format, unused-code, unit and simulated-backend tests, build; run locally and on every push/PR |
 | Slow checks | Visual/catalog, real-backend integration and end-to-end tests; run separately, not on every push |
 
-## Foundation outcome
-First get a working local workspace, host, UI package and Convex connection. Verify install/run/build, exports, dependency boundaries and a minimal end-to-end path: host shell renders UI components showing live backend data; a minimal write updates another open tab live. Fast checks run locally and in CI. No product implementation.
+## Foundation
 
-Two stages: (1) workspace and backend end-to-end, proving boundaries and checks; (2) host shell. Desktop is primary; phone layout must work, not be polished.
+The local workspace includes the host shell, reusable UI, a Convex counter for verifying reactivity and fast checks shared with CI. The counter verifies the host-to-backend path by updating a second open tab live. The shell supports desktop panels and phone drawers. See [Architecture](ARCHITECTURE.md) for the implemented boundaries and commands.
 
-Remote access, authentication and deployment are separate follow-on integration work required for the remote-use goal; not blockers for starting locally. Exact validation/tooling choices remain open.
+Remote access, authentication and deployment are follow-on integration work for the desktop and phone access goal. Product scope remains open.
 
 ## Independent module work
-Fresh agent should work on one module with minimal relevant context, not project history. Once boundaries/commands exist: scoped instructions for ownership/exclusions, public interface, allowed imports, invariants, verified commands/tests, references and escalation. Root instructions: non-obvious shared constraints only. Cross-boundary changes load adjacent contracts. Scope ≠ permission isolation. Smoke-test fresh-session instruction discovery and whole-app checks; exact agent configuration open.
+
+Start with the package instructions for ownership, public interfaces, allowed imports, commands and references. For cross-boundary changes, read the relevant [contracts](CONTRACTS.md). Run the root checks before handoff. Package-scoped tool discovery limits what loads into a session. Runtime and filesystem permissions are controlled separately.
 
 ## Documentation lifecycle
-By foundation completion, update [Architecture](ARCHITECTURE.md), [Contracts](CONTRACTS.md) and this context to match actual code. Keep only durable knowledge; fold accepted research outcomes into durable docs, retain useful external evidence links. Remove durable links to temporary research before moving it out. No historical questionnaires/ADRs recreated; ADRs only for new consequential decisions. Archive working research outside reusable starter as desired; no extra index.
+Keep [Architecture](ARCHITECTURE.md), [Contracts](CONTRACTS.md) and this context aligned with verified implementation. Keep only durable knowledge; fold accepted research outcomes into durable docs, retain useful external evidence links. Remove durable links to temporary research before moving it out. No historical questionnaires/ADRs recreated; ADRs only for new consequential decisions. Archive working research outside reusable starter as desired; no extra index.

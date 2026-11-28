@@ -1,42 +1,54 @@
 # Architecture
 
-**Target architecture, not current implementation.** Structural principles settled; stack integration and data ownership remain provisional/open. Extension mechanisms deferred.
+The local foundation uses TanStack Start, Mantine and Convex. The host composes the UI and backend packages. Product content, authentication and deployment are follow-on work.
 
 ## Workspace
 
-Monorepo from day one. Hybrid: technical packages + cohesive application modules. Flat packages initially; group only when needed.
+pnpm workspaces and a single lockfile manage the three private packages. The pnpm version is pinned in the root package manifest and the Node version in [`.node-version`](../.node-version). The [host README](../apps/web/README.md) records the starter source and commit.
 
 ```text
-apps/
-  web/                 # host, routing, composition, application modules
-packages/
-  ui/                  # reusable presentation
-  convex/              # one cohesive backend package
-    convex/            # schema, functions, private modules, _generated
-    src/               # consumer-facing runtime entry points IF needed
-    package.json       # public exports
-  core/                # ONLY when a shared mechanism earns extraction
+apps/web/                @home/web
+packages/ui/             @home/ui
+packages/convex/         @home/convex
 ```
-
-Illustrative internal paths; create no empty packages/directories.
 
 ```mermaid
 flowchart TD
-  H[Host / apps/web] --> U[packages/ui]
-  H --> B[packages/convex]
-  H -. if justified .-> C[packages/core]
+  H["Host · @home/web"] --> U["@home/ui"]
+  H --> B["@home/convex"]
 ```
 
-Arrows = conceptual dependencies, not runtime calls. See [Contracts](CONTRACTS.md).
+The arrows show workspace dependencies. See [Contracts](CONTRACTS.md) for the import and runtime boundaries.
 
-| Boundary | Owns | Excludes |
-|---|---|---|
-| Host | Routing, app composition, providers, app-specific modules and UI | Reusable package internals |
-| UI | Reusable presentation, components, eventual theme/design system | Product rules, host imports, backend internals |
-| Convex | Native backend functions, schema, persistence implementation, backend modules | Host/UI code, generic backend-neutral facade |
-| Core (optional) | Proven shared technical mechanisms | Product domain, host, concrete provider selection |
+| Package | Owns |
+|---|---|
+| `@home/web` | TanStack Start routes, providers, typed navigation, cookie-backed shell settings and route content |
+| `@home/ui` | Mantine theme, semantic tokens and component defaults, reusable shell components and the live counter display |
+| `@home/convex` | Convex schema, functions, generated API and data model, and the local backend process |
 
-Product modules live in appropriate host/backend locations; no separate domain package until justified. Physical placement follows ownership and runtime, not uniform folder templates.
+Product modules belong near their host or backend implementation. A technical core package requires a proven shared mechanism.
+
+## Local application
+
+- The root route wraps pages in the shared Mantine shell. Typed navigation drives the sidebar, mega-menu and Spotlight route actions. The active route contributes a context title, tabs and content via Router `staticData`. Home displays the live counter and query status. Settings uses the empty context state.
+- On desktop, the sidebar and context bar support open, collapsed, hover-expanded, docked and overlay modes, with resizing when expanded. The root loader reads the desktop panel preferences from a cookie. Each root render creates its own Zustand store from that snapshot, and browser edits write the preferences back to the cookie. Below the Mantine `sm` breakpoint, the shell opens panels in drawers and keeps drawer state in memory.
+- The router creates a Convex client and TanStack Query client per request, and integrates Query hydration with TanStack Start. The home route preloads the counter query and sends increments to Convex. Connected browser tabs receive updates through Convex subscriptions.
+- The host reads `VITE_CONVEX_URL`. Development defaults to `http://127.0.0.1:3210`. The Convex package runs an anonymous local deployment with ports 3210 and 3211. See the [Convex package README](../packages/convex/README.md).
+
+## Development and checks
+
+| From the workspace root | Result |
+|---|---|
+| `pnpm install` | Installs the workspace and links package skills for Claude Code |
+| `pnpm dev` | Runs the host and Convex in parallel. Use the local URL printed by Vite+ |
+| `pnpm check` or `pnpm test` | Runs package typechecking, type-aware lint, format checks, Knip, Vitest and the host build |
+| `pnpm --filter @home/web vitest` | Runs browser-like host tests using jsdom |
+| `pnpm --filter @home/ui vitest` | Runs shared UI tests using jsdom |
+| `pnpm --filter @home/convex vitest` | Runs simulated backend tests using `convex-test` in the edge runtime |
+
+GitHub Actions runs a frozen install and the same fast checks on pushes and pull requests. It also checks Markdown links offline. Live backend and responsive browser checks run separately.
+
+Each package has scoped instructions in [web](../apps/web/AGENTS.md), [UI](../packages/ui/AGENTS.md) and [Convex](../packages/convex/AGENTS.md). Skills are stored in package `.agents/skills` directories. Claude Code exposes Mantine references and local Convex inspection through package-scoped agents. Fresh-session discovery was checked for the UI and Convex packages.
 
 ## Module design
 - Deep modules: small meaningful interface, substantial private behavior; test through interface. Interface = behavior, errors, guarantees, ordering, configuration and performance, not just types.
@@ -44,8 +56,8 @@ Product modules live in appropriate host/backend locations; no separate domain p
 - Native before custom; concrete before generic; direct before indirect; composition before framework. Combine Pocock, Karpathy community guidelines, KISS, YAGNI, AHA and native framework guidance.
 - Extract only for meaningful reuse, independent installation/distribution/deployment or dependency/runtime isolation. A known replacement requirement can justify a seam before a second implementation exists.
 - One cohesive `packages/convex`, NOT `packages/convex-search`, `packages/convex-storage`, etc. Internal capability modules first → local Convex Components when isolation needed → distributed Components when justified.
-- Initially one Convex deployment per application environment. Environment strategy remains open.
-- Mechanical checks for meaningful module/package/runtime boundaries; exact tooling open.
+- The foundation uses one local Convex deployment. Hosted environments remain open.
+- Package exports and root lint enforce the current workspace boundaries.
 
 ## Composition and replaceability
 - Selective replaceability, not total backend agnosticism. Preserve native framework features (Convex transactions, reactivity, typed functions); no universal backend facade.
