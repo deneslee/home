@@ -1,6 +1,6 @@
 # 15 Prototype: semantic-only props
 
-Status: needs-triage
+Status: resolved
 Type: prototype
 Blocked by: 09
 
