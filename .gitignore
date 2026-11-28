@@ -29,6 +29,3 @@ Thumbs.db
 .vitest/
 *.tsbuildinfo
 *.log
-
-# Claude skill links (recreated from .agents/skills by scripts/link-skills.mjs)
-.claude/skills/

@@ -6,17 +6,5 @@
     "allow": [
       "Bash(pnpm dlx taze major)"
     ]
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/link-skills.mjs\""
-          }
-        ]
-      }
-    ]
   }
 }
