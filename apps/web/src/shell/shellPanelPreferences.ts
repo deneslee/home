@@ -15,7 +15,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 function panelState(value: unknown): ShellPanelState {
   const defaults = defaultShellPanelState;
-  if (!isRecord(value)) return defaults;
+  if (!isRecord(value)) {
+    return defaults;
+  }
 
   return {
     width:

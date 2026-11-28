@@ -19,7 +19,7 @@ export const Route = createFileRoute('/')({
     },
   },
   loader: async ({ context }) => {
-    await context.queryClient.ensureQueryData(counterQuery);
+    await context.queryClient.query({ ...counterQuery, staleTime: 'static' });
   },
   component: HomePage,
 });
