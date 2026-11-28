@@ -3,6 +3,7 @@ import { Link, Outlet } from '@tanstack/react-router';
 import { NavLink } from '@mantine/core';
 import { navigationGroups, settingsLink, type NavigationItem } from './navigation';
 import { RouteContext } from './RouteContext';
+import { type ShellPanelPreferences } from './shellPanelPreferences';
 import { useShellPanels } from './useShellPanels';
 
 function NavigationLink({
@@ -62,8 +63,8 @@ function ShellSidebar({ compact, onNavigate }: { compact: boolean; onNavigate?: 
   );
 }
 
-export function ShellLayout() {
-  const panels = useShellPanels();
+export function ShellLayout({ initialPanels }: { initialPanels: ShellPanelPreferences }) {
+  const panels = useShellPanels(initialPanels);
 
   return (
     <ShellFrame

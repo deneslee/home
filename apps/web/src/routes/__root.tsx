@@ -5,6 +5,7 @@ import { type QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, HeadContent, Scripts } from '@tanstack/react-router';
 import { ColorSchemeScript, mantineHtmlProps, MantineProvider } from '@mantine/core';
 import { ShellLayout } from '../shell/ShellLayout';
+import { loadShellPanelPreferences } from '../shell/shellPanelPreferences';
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
@@ -18,9 +19,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     ],
   }),
-  component: ShellLayout,
+  loader: () => loadShellPanelPreferences(),
+  component: RootLayout,
   shellComponent: RootDocument,
 });
+
+function RootLayout() {
+  return <ShellLayout initialPanels={Route.useLoaderData()} />;
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (

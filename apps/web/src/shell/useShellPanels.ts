@@ -1,16 +1,32 @@
-import { useState } from 'react';
-import { defaultShellPanelState, type ShellPanelState } from '@home/ui';
+import { useEffect, useState } from 'react';
+import { type ShellPanelState } from '@home/ui';
+import { createStore, useStore } from 'zustand';
+import { shellPanelCookieName, type ShellPanelPreferences } from './shellPanelPreferences';
 
-export function useShellPanels() {
-  const [sidebarState, setSidebar] = useState(defaultShellPanelState);
-  const [contextState, setContext] = useState(defaultShellPanelState);
+interface ShellPanels extends ShellPanelPreferences {
+  onSidebarChange: (change: Partial<ShellPanelState>) => void;
+  onContextChange: (change: Partial<ShellPanelState>) => void;
+}
 
-  return {
-    sidebarState,
-    contextState,
-    onSidebarChange: (change: Partial<ShellPanelState>) =>
-      setSidebar((panel) => ({ ...panel, ...change })),
-    onContextChange: (change: Partial<ShellPanelState>) =>
-      setContext((panel) => ({ ...panel, ...change })),
-  };
+export function useShellPanels(initialPanels: ShellPanelPreferences) {
+  const [store] = useState(() =>
+    createStore<ShellPanels>()((set) => ({
+      ...initialPanels,
+      onSidebarChange: (change) =>
+        set(({ sidebarState }) => ({ sidebarState: { ...sidebarState, ...change } })),
+      onContextChange: (change) =>
+        set(({ contextState }) => ({ contextState: { ...contextState, ...change } })),
+    }))
+  );
+
+  useEffect(
+    () =>
+      store.subscribe(({ sidebarState, contextState }) => {
+        const value = encodeURIComponent(JSON.stringify({ sidebarState, contextState }));
+        document.cookie = `${shellPanelCookieName}=${value}; Path=/; Max-Age=31536000; SameSite=Lax`;
+      }),
+    [store]
+  );
+
+  return useStore(store);
 }
