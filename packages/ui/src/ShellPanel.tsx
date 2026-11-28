@@ -23,10 +23,6 @@ export function clampShellPanelWidth(width: number) {
 export type ChangeShellPanel = (change: Partial<ShellPanelState>) => void;
 type PanelContent = ReactNode | ((view: { compact: boolean }) => ReactNode);
 
-export function renderPanelContent(content: PanelContent, compact: boolean) {
-  return typeof content === 'function' ? content({ compact }) : content;
-}
-
 interface ShellPanelProps {
   name: 'sidebar' | 'context';
   panel: ShellPanelState;
@@ -92,7 +88,7 @@ export function ShellPanel({ name, panel, onChange, content }: ShellPanelProps) 
         )}
       </Group>
       <Box style={{ flex: 1, minHeight: 0, overflow: 'auto' }}>
-        {renderPanelContent(content, compact)}
+        {typeof content === 'function' ? content({ compact }) : content}
       </Box>
       {!panel.collapsed && (
         <Box
