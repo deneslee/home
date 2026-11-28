@@ -1,6 +1,6 @@
 # Foundation spec
 
-Status: needs-triage
+Status: resolved
 
 Implements [Foundation outcome](../../docs/GLOSSARY.md#foundation-outcome). Terms: [Glossary](../../docs/GLOSSARY.md). Rules: [Architecture](../../docs/ARCHITECTURE.md), [Contracts](../../docs/CONTRACTS.md).
 
