@@ -1,8 +1,9 @@
-import { GlobalNav, ShellFrame, Sidebar, type SidebarGroup } from '@home/ui';
+import { ShellFrame, Sidebar, type SidebarGroup } from '@home/ui';
 import { Link, Outlet } from '@tanstack/react-router';
 import { NavLink } from '@mantine/core';
 import { navigationGroups, settingsLink, type NavigationItem } from './navigation';
 import { RouteContext } from './RouteContext';
+import { ShellGlobalNav } from './ShellGlobalNav';
 import { type ShellPanelPreferences } from './shellPanelPreferences';
 import { useShellPanels } from './useShellPanels';
 
@@ -69,7 +70,7 @@ export function ShellLayout({ initialPanels }: { initialPanels: ShellPanelPrefer
   return (
     <ShellFrame
       {...panels}
-      globalNav={(controls) => <GlobalNav {...controls} />}
+      globalNav={(controls) => <ShellGlobalNav {...controls} />}
       sidebar={(view) => <ShellSidebar {...view} />}
       context={<RouteContext />}
     >

@@ -1,4 +1,5 @@
 import mantineCoreStyles from '@mantine/core/styles.css?url';
+import mantineSpotlightStyles from '@mantine/spotlight/styles.css?url';
 
 import { cssVariablesResolver, theme } from '@home/ui';
 import { type QueryClient } from '@tanstack/react-query';
@@ -16,6 +17,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: 'stylesheet', href: mantineCoreStyles },
+      { rel: 'stylesheet', href: mantineSpotlightStyles },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
     ],
   }),
