@@ -48,6 +48,24 @@ export default defineConfig({
       '**/convex/_generated',
     ],
     options: { typeAware: true, typeCheck: true },
+    // Scope prototype enforcement to the migrated caller. The host still composes MantineProvider.
+    overrides: [
+      {
+        files: ['apps/web/src/shell/RouteContext.tsx'],
+        rules: {
+          'eslint/no-restricted-imports': [
+            'error',
+            {
+              ...publicExportsOnly,
+              paths: [
+                ...publicExportsOnly.paths,
+                { name: '@mantine/core', message: 'Use the semantic context tabs from @home/ui.' },
+              ],
+            },
+          ],
+        },
+      },
+    ],
     jsPlugins: ['./scripts/workspace-lint.mjs'],
     rules: {
       ...oxlint.rules,

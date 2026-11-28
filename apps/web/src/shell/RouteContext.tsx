@@ -1,6 +1,6 @@
 import { type ComponentType } from 'react';
+import { SemanticContextTabs } from '@home/ui';
 import { useMatches } from '@tanstack/react-router';
-import { Stack, Tabs, Text, Title } from '@mantine/core';
 
 interface ContextTab {
   id: string;
@@ -21,35 +21,14 @@ declare module '@tanstack/react-router' {
 
 export function RouteContext() {
   const match = useMatches({ select: (matches) => matches.at(-1) });
-  const contextPanel = match?.staticData.contextPanel;
-
-  if (!match || !contextPanel) {
-    return (
-      <Text c="dimmed" size="sm">
-        No context for this page.
-      </Text>
-    );
-  }
-
-  return (
-    <Stack gap="xs">
-      <Title order={2} size="sm">
-        {contextPanel.title}
-      </Title>
-      <Tabs key={match.routeId} defaultValue={contextPanel.tabs[0].id} keepMounted={false}>
-        <Tabs.List aria-label={contextPanel.title}>
-          {contextPanel.tabs.map(({ id, label }) => (
-            <Tabs.Tab key={id} value={id}>
-              {label}
-            </Tabs.Tab>
-          ))}
-        </Tabs.List>
-        {contextPanel.tabs.map(({ id, component: TabContent }) => (
-          <Tabs.Panel key={id} value={id} pt="sm">
-            <TabContent />
-          </Tabs.Panel>
-        ))}
-      </Tabs>
-    </Stack>
-  );
+  const contribution = match?.staticData.contextPanel;
+  const panel = contribution && {
+    title: contribution.title,
+    tabs: contribution.tabs.map(({ id, label, component: TabContent }) => ({
+      id,
+      label,
+      content: <TabContent />,
+    })),
+  };
+  return <SemanticContextTabs key={match?.routeId} panel={panel} />;
 }
